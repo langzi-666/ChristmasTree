@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>圣诞祝福</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+        }
+        #main {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        #video1 {
+            width: 100%;
+            height: 100%;
+            filter: sepia(100%) saturate(300%) brightness(110%) hue-rotate(-10deg);
+        }
+        .hidden {
+            display: none;
+        }
+        #greeting {
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            opacity: 0;
+            transition: opacity 2s ease-in;
+            z-index: 100;
+        }
+        #greeting.show {
+            opacity: 1;
+        }
+        #greeting .english {
+            font-family: 'Edwardian Script ITC', 'Lucida Handwriting', 'Brush Script MT', cursive;
+            font-size: 72px;
+            font-weight: normal;
+            color: #ffd700;
+            text-shadow: 
+                0 0 10px rgba(255, 215, 0, 1),
+                0 0 20px rgba(255, 215, 0, 1),
+                0 0 30px rgba(255, 215, 0, 0.9),
+                0 0 40px rgba(255, 215, 0, 0.8),
+                0 0 50px rgba(255, 215, 0, 0.6),
+                0 0 60px rgba(255, 215, 0, 0.4),
+                2px 2px 4px rgba(0, 0, 0, 0.8);
+            margin-bottom: 10px;
+            font-style: italic;
+            letter-spacing: 3px;
+        }
+        #greeting .chinese {
+            font-size: 45px;
+            font-weight: normal;
+            color: #ffd700;
+            text-shadow: 
+                0 0 10px rgba(255, 215, 0, 1),
+                0 0 20px rgba(255, 215, 0, 1),
+                0 0 30px rgba(255, 215, 0, 0.9),
+                0 0 40px rgba(255, 215, 0, 0.8),
+                0 0 50px rgba(255, 215, 0, 0.6),
+                0 0 60px rgba(255, 215, 0, 0.4),
+                2px 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main">
+        <video id="video1" muted="muted" autoplay="autoplay" loop="loop"
+            src="./content.mp4">
+        </video>
+    </div>
+    
+    <div id="greeting">
+        <div class="english">Merry Christmas</div>
+        <div class="chinese">圣诞快乐</div>
+    </div>
+</body>
+
+<script type="text/javascript">
+    window.onload = function() {
+        var video = document.getElementById("video1");
+        var greeting = document.getElementById("greeting");
+        var hasShown = false;
+        
+        // 监听视频播放时间
+        video.addEventListener('timeupdate', function() {
+            var currentTime = video.currentTime;
+            var duration = video.duration;
+            
+            // 在视频快结束时显示文字（最后3秒）
+            if (duration - currentTime <= 3 && duration - currentTime > 0.1) {
+                if (!hasShown) {
+                    greeting.classList.add('show');
+                    hasShown = true;
+                }
+            } 
+            // 在视频开始时隐藏文字（前1秒内）
+            else if (currentTime < 1) {
+                greeting.classList.remove('show');
+                hasShown = false;
+            }
+        });
+        
+        video.play();
+    };
+</script>
+</html>
